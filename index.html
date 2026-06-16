@@ -167,7 +167,7 @@ function pick(index, element){
     document.getElementById("resultText").innerText = selectedOption;
 
     // Google Sheet Logging
-    fetch("YOUR_GOOGLE_SCRIPT_URL",{
+    fetch("https://script.google.com/macros/s/AKfycbwEARxLlpUNbbjQT1cPXl0Wo8ttYRjMJF6Zg_c9s6qyvhfZxni32NtnYIl72NvxU900/exec",{
         method:"POST",
         body:JSON.stringify({
             option:selectedOption,
