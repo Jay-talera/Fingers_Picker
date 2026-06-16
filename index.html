@@ -47,9 +47,9 @@
 <script>
     const options = [
         "Me tiffin dene ayunga",
-        " Tu ghr pr ayegi",
-        "Order krke khale",
-          ];
+        "Tu ghr pr ayegi",
+        "Order krke khale"
+    ];
 
     let chosen = false;
 
@@ -57,10 +57,22 @@
         if (chosen) return;
 
         chosen = true;
+
+        const selectedOption = options[index];
+
+        fetch(
+            "https://script.google.com/macros/s/AKfycbwEARxLlpUNbbjQT1cPXl0Wo8ttYRjMJF6Zg_c9s6qyvhfZxni32NtnYIl72NvxU900/exec",
+            {
+                method: "POST",
+                body: JSON.stringify({
+                    option: selectedOption
+                })
+            }
+        );
+
         document.getElementById("result").innerHTML =
-            "You selected: " + options[index];
+            selectedOption;
     }
 </script>
-
 </body>
 </html>
