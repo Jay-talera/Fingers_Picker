@@ -1,78 +1,190 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Pick a Finger</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 50px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose a Finger ❤️</title>
 
-        .fingers {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
 
-        .finger {
-            font-size: 60px;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    padding:20px;
+}
 
-        .finger:hover {
-            transform: scale(1.2);
-        }
+.container{
+    background:white;
+    max-width:700px;
+    width:100%;
+    padding:40px 25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
 
-        #result {
-            margin-top: 30px;
-            font-size: 28px;
-            font-weight: bold;
-        }
-    </style>
+h1{
+    color:#ff4f81;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:30px;
+    font-size:18px;
+}
+
+.fingers{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.finger{
+    width:120px;
+    height:150px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:70px;
+    background:#fff5f7;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+    border:3px solid transparent;
+}
+
+.finger:hover{
+    transform:translateY(-8px) scale(1.05);
+    border-color:#ff4f81;
+}
+
+.selected{
+    animation:bounce 0.6s ease;
+}
+
+@keyframes bounce{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+.result{
+    margin-top:35px;
+    padding:20px;
+    border-radius:15px;
+    background:#fff0f5;
+    display:none;
+}
+
+.result h2{
+    color:#ff4f81;
+    margin-bottom:10px;
+}
+
+.option{
+    font-size:24px;
+    font-weight:bold;
+    color:#333;
+}
+
+.footer{
+    margin-top:25px;
+    color:#888;
+    font-size:14px;
+}
+</style>
 </head>
+
 <body>
 
-<h1>Pick a Finger!</h1>
+<div class="container">
 
-<div class="fingers">
-    <div class="finger" onclick="pick(0)">☝️</div>
-    <div class="finger" onclick="pick(1)">☝️</div>
-    <div class="finger" onclick="pick(2)">☝️</div>
+    <h1>❤️ Pick a Finger ❤️</h1>
+
+    <p class="subtitle">
+        Choose one finger and discover your surprise!
+    </p>
+
+    <div class="fingers">
+
+        <div class="finger" onclick="pick(0,this)">
+            ☝️
+        </div>
+
+        <div class="finger" onclick="pick(1,this)">
+            ☝️
+        </div>
+
+        <div class="finger" onclick="pick(2,this)">
+            ☝️
+        </div>
+
+    </div>
+
+    <div class="result" id="resultBox">
+        <h2>Your Surprise 🎉</h2>
+        <div class="option" id="resultText"></div>
+    </div>
+
+    <div class="footer">
+        You can choose only one finger 😊
+    </div>
+
 </div>
 
-<div id="result"></div>
-
 <script>
-    const options = [
-        "Me tiffin dene ayunga",
-        "Tu ghr pr ayegi",
-        "Order krke khale"
-    ];
 
-    let chosen = false;
+const options = [
+    "🍱 Me tiffin dene ayunga",
+    "🏠 Tu ghr pr ayegi",
+    "🍔 Order krke khale"
+];
 
-    function pick(index) {
-        if (chosen) return;
+let chosen = false;
 
-        chosen = true;
+function pick(index, element){
 
-        const selectedOption = options[index];
+    if(chosen) return;
 
-        fetch(
-            "https://script.google.com/macros/s/AKfycbwEARxLlpUNbbjQT1cPXl0Wo8ttYRjMJF6Zg_c9s6qyvhfZxni32NtnYIl72NvxU900/exec",
-            {
-                method: "POST",
-                body: JSON.stringify({
-                    option: selectedOption
-                })
-            }
-        );
+    chosen = true;
 
-        document.getElementById("result").innerHTML =
-            selectedOption;
-    }
+    const selectedOption = options[index];
+
+    element.classList.add("selected");
+
+    document.getElementById("resultBox").style.display = "block";
+    document.getElementById("resultText").innerText = selectedOption;
+
+    // Google Sheet Logging
+    fetch("YOUR_GOOGLE_SCRIPT_URL",{
+        method:"POST",
+        body:JSON.stringify({
+            option:selectedOption,
+            timestamp:new Date().toISOString()
+        })
+    });
+
+    // Disable remaining fingers
+    document.querySelectorAll(".finger").forEach(f=>{
+        f.style.opacity="0.5";
+        f.style.pointerEvents="none";
+    });
+
+    element.style.opacity="1";
+}
+
 </script>
+
 </body>
 </html>
